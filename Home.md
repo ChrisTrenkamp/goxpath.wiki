@@ -7,4 +7,4 @@ See these links for more information:
 * [XPath examples](http://zvon.org/comp/r/tut-XPath_1.html#Pages~List_of_XPaths)
 * [XPath 1.0 specification](https://www.w3.org/TR/xpath/)
 
-goxpath is an API for Go applications, but it also comes with a command-line tool.  See the [API Guide](APIGuide) for information on using goxpath in your application.  See the [Command-line Guide](CommandLine) for information on using the command-line tool.
+goxpath is an API for Go applications, but it also comes with a command-line tool.  See the [[API-Guide]] for information on using goxpath in your application.  See the [[Command-Line-Guide]] for information on using the command-line tool.
