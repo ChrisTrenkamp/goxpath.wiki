@@ -259,9 +259,7 @@ String value: Namespace element.
 
 ## Registering custom functions
 
-Custom functions can be registered with goxpath.  You can return any data type that satisfies the `fmt.Stringer` interface, but it's strongly recommended to satisfy the tree.IsBool and tree.IsNum interfaces as well, or predicates and numeric comparisons will not work.
-
-Custom functions must be of the `tree.Fn` type and registered with the `Opts.Funcs` field.
+Custom functions can be registered with goxpath.  You can return any data type that satisfies the `fmt.Stringer` interface, but it's strongly recommended to satisfy the tree.IsBool and tree.IsNum interfaces as well, or predicates and numeric comparisons will not work.  Custom functions must be of the `tree.Fn` type and registered with the `Opts.Funcs` field.
 
 ```go
 package main
