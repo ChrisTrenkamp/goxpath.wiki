@@ -248,7 +248,7 @@ XML: <text type="text">This is some text.</text>
 String value: This is some text.
 Attr: {{ type} text}
 
-XML: <number attr="number" base="10">20</number>
+XML: <number type="number" base="10">20</number>
 String value: 20
 Attr: {{ type} number}
 Attr: {{ base} 10}
