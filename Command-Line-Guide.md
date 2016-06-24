@@ -31,7 +31,7 @@ multiline<E>text</E></D>
 </A>
 ```
 
-###### Querying an XML file for elements
+## Querying an XML file for elements
 goxpath will return the XPath query on the console output, allowing you to pipe the results like you would with `grep`.
 ```sh
 $ goxpath '/A/B/C' example.xml
@@ -45,14 +45,14 @@ $ goxpath '/A/*' example.xml
 <D>This is&#10;multiline<E>text</E></D>
 ```
 
-###### Querying XML from stdin
+## Querying XML from stdin
 If no file is specified, the XML will be read from stdin.
 ```sh
 $ cat example.xml | goxpath '/A/B/C'
 <C>This is some text</C>
 ```
 
-###### Querying an XML file for string-values
+## Querying an XML file for string-values
 Adding the `-v` parameter will convert XPath results into their string value.  The string value of a set of XML nodes will return the text of the first element.  Notice that the newlines are not translated to `&#10;` this time.
 ```sh
 $ goxpath -v '/A/*' example.xml
@@ -61,7 +61,7 @@ $ goxpath -v '/A/*' example.xml
 
 ```
 
-###### Querying multiple files and recurse into directories
+## Querying multiple files and recurse into directories
 *example2.xml*
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -109,7 +109,7 @@ multilinetext
 	Some more XML.
 ```
 
-###### Creating namespace mappings
+## Creating namespace mappings
 
 *ns.xml*
 ```xml
@@ -130,7 +130,16 @@ $ goxpath -ns example=http://example.com '//example:B' ns.xml
 <B xmlns="http://example.com">This is some text.</B>
 ```
 
-###### Turning off strict validation
+## Creating variable mappings
+
+Variables can be declared with the `-var` option.
+
+```sh
+$ goxpath -var myvar='This is some text' '/A/B/C = $myvar' example.xml
+true
+```
+
+## Turning off strict validation
 
 *dtd.xml*
 ```xml
@@ -141,7 +150,7 @@ $ goxpath -ns example=http://example.com '//example:B' ns.xml
 </root>
 ```
 
-goxpath can only work with simple XML documents, so more advanced XML features may prevent goxpath from parsing the document.  Work around this by turning off strict validation with the `-u` flag.
+If goxpath cannot parse an XML document, try turning off strict validation with the `-u` flag.
 ```sh
 $ goxpath '/root' dtd.xml
 dtd.xml: XML syntax error on line 4: invalid character entity &nsdecl;

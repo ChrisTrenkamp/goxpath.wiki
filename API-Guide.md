@@ -257,9 +257,61 @@ XML: <ns xmlns="http://example.com">Namespace element.</ns>
 String value: Namespace element.
 ```
 
+## Registering variables
+
+Variables can be declared from XPath results and passed into other XPath expressions.  Create the mapping by passing in the variable name to the `Opts.Vars` field.
+
+```go
+package main
+
+import (
+	"bytes"
+	"encoding/xml"
+	"fmt"
+
+	"github.com/ChrisTrenkamp/goxpath"
+	"github.com/ChrisTrenkamp/goxpath/tree/xmltree"
+)
+
+var xmlStr1 = xml.Header + `
+<root>
+  <number>20</number>
+</root>
+`
+
+var xmlStr2 = xml.Header + `
+<root>
+	<num1>3</num1>
+	<num2>5</num2>
+	<num3>17</num3>
+</root>
+`
+
+func main() {
+	xTree1 := xmltree.MustParseXML(bytes.NewBufferString(xmlStr1))
+	xTree2 := xmltree.MustParseXML(bytes.NewBufferString(xmlStr2))
+	num := goxpath.MustParse(`/root/*`).MustExec(xTree1)
+
+	xp := goxpath.MustParse(`/root/*[$dividend div 4 = .]`)
+	res, err := xp.ExecNode(xTree2, func(o *goxpath.Opts) {
+		o.Vars["dividend"] = num
+	})
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println(res)
+}
+```
+
+```sh
+$ go run example.go
+5
+```
+
 ## Registering custom functions
 
-Custom functions can be registered with goxpath.  You can return any data type that satisfies the `fmt.Stringer` interface, but it's strongly recommended to satisfy the tree.IsBool and tree.IsNum interfaces as well, or predicates and numeric comparisons will not work.  Custom functions must be of the `tree.Fn` type and registered with the `Opts.Funcs` field.
+Custom functions can be registered with goxpath.  You can return any data type that satisfies the `tree.Result` interface (which is the `String() string` function), but it's strongly recommended to satisfy the `tree.IsBool` and `tree.IsNum` interfaces as well, or predicates and numeric comparisons will not work.  Custom functions must be of the `tree.Fn` type and registered with the `Opts.Funcs` field.
 
 ```go
 package main
