@@ -1,6 +1,6 @@
 ## What is goxpath?
 
-goxpath is a XPath 1.0 implementation, written natively in Go.  XPath queries XML documents, selecting elements, attributes, text, and has some operators and functions for manipulating strings, numbers, and booleans.
+goxpath is a XPath 1.0 implementation, written natively in the Go programming language.  XPath queries XML documents, selecting elements, attributes, text, and has some operators and functions for manipulating strings, numbers, and booleans.
 
 See these links for more information:
 * [Wikipedia](https://en.wikipedia.org/wiki/XPath)
